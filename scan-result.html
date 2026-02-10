@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boggie Details - Eseal Security Technology</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="home-styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="home.html">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/83/Indian_Railways.svg/1200px-Indian_Railways.svg.png" 
+                     alt="Indian Railways Logo" 
+                     class="nav-logo me-2">
+                <span>Eseal Security Technology</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">Railway Boggie Details</h4>
+                    </div>
+                    <div class="card-body">
+                        <!-- Seal Information -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h5 class="text-primary"><i class="bi bi-shield-lock"></i> Seal Information</h5>
+                                <table class="table">
+                                    <tr>
+                                        <th>Seal ID:</th>
+                                        <td id="sealId">Loading...</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Location:</th>
+                                        <td id="location">Loading...</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Seal Type:</th>
+                                        <td id="sealType">Loading...</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Last Updated:</th>
+                                        <td id="timestamp">Loading...</td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="text-primary"><i class="bi bi-train-front"></i> Boggie Status</h5>
+                                <div class="alert alert-success" role="alert">
+                                    <i class="bi bi-check-circle"></i> Seal Intact - Security Verified
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Boggie Contents -->
+                        <h5 class="text-primary mb-3"><i class="bi bi-box"></i> Boggie Contents</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Item Type</th>
+                                        <th>Description</th>
+                                        <th>Quantity</th>
+                                        <th>Weight (kg)</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="contentsList">
+                                    <!-- Contents will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Additional Details -->
+                        <div class="row mt-4">
+                            <div class="col-md-4">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6 class="card-title"><i class="bi bi-thermometer"></i> Environmental Conditions</h6>
+                                        <p class="mb-1">Temperature: <span id="temperature">24°C</span></p>
+                                        <p class="mb-1">Humidity: <span id="humidity">45%</span></p>
+                                        <p class="mb-0">Pressure: <span id="pressure">1013 hPa</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6 class="card-title"><i class="bi bi-geo-alt"></i> Route Information</h6>
+                                        <p class="mb-1">Origin: <span id="origin">Delhi Junction</span></p>
+                                        <p class="mb-1">Destination: <span id="destination">Mumbai Central</span></p>
+                                        <p class="mb-0">Expected Arrival: <span id="arrival">12 hrs</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6 class="card-title"><i class="bi bi-shield-check"></i> Security Status</h6>
+                                        <p class="mb-1">Last Inspection: <span id="lastInspection">2 hrs ago</span></p>
+                                        <p class="mb-1">Seal Integrity: <span class="text-success">Verified</span></p>
+                                        <p class="mb-0">GPS Tracking: <span class="text-success">Active</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Function to parse URL parameters
+        function getUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                sealId: params.get('sealId'),
+                location: params.get('location'),
+                sealType: params.get('sealType'),
+                timestamp: params.get('timestamp')
+            };
+        }
+
+        // Sample boggie contents data
+        const boggieContents = [
+            {
+                type: "Electronics",
+                description: "Computer Parts",
+                quantity: 150,
+                weight: 750,
+                status: "Secured"
+            },
+            {
+                type: "Textiles",
+                description: "Cotton Bales",
+                quantity: 200,
+                weight: 1000,
+                status: "Secured"
+            },
+            {
+                type: "Machinery",
+                description: "Industrial Equipment",
+                quantity: 50,
+                weight: 2500,
+                status: "Secured"
+            },
+            {
+                type: "Automotive",
+                description: "Spare Parts",
+                quantity: 300,
+                weight: 1200,
+                status: "Secured"
+            }
+        ];
+
+        // Function to populate boggie contents
+        function populateBoggieContents() {
+            const tbody = document.getElementById('contentsList');
+            boggieContents.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.type}</td>
+                    <td>${item.description}</td>
+                    <td>${item.quantity}</td>
+                    <td>${item.weight}</td>
+                    <td><span class="badge bg-success">${item.status}</span></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Function to update seal information
+        function updateSealInfo() {
+            const params = getUrlParams();
+            if (params.sealId) {
+                document.getElementById('sealId').textContent = params.sealId;
+                document.getElementById('location').textContent = params.location;
+                document.getElementById('sealType').textContent = params.sealType;
+                document.getElementById('timestamp').textContent = new Date(params.timestamp).toLocaleString();
+            }
+        }
+
+        // Initialize page
+        window.onload = function() {
+            updateSealInfo();
+            populateBoggieContents();
+        };
+    </script>
+</body>
+</html> 

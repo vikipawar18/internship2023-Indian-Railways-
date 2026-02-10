@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Seals - Eseal Security Technology</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="home-styles.css">
+    <!-- Add QR Code library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Authentication Check Script -->
+    <script>
+        window.onload = function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn !== 'true') {
+                window.location.href = 'index.html';
+            } else {
+                const userName = localStorage.getItem('userName');
+                const userEmail = localStorage.getItem('userEmail');
+                if (userName) {
+                    document.getElementById('userName').textContent = userName;
+                }
+                if (userEmail) {
+                    document.getElementById('userEmail').textContent = userEmail;
+                }
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'index.html';
+        }
+    </script>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="home.html">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/83/Indian_Railways.svg/1200px-Indian_Railways.svg.png" 
+                     alt="Indian Railways Logo" 
+                     class="nav-logo me-2">
+                <span>Eseal Security Technology</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html"><i class="bi bi-house-door"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-gear"></i> Settings</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-bell"></i> Notifications</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i> <span id="userName">Profile</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person"></i> My Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><small class="text-muted" id="userEmail"></small></a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-shield-lock"></i> Security</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" onclick="handleLogout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="home.html">
+                                <i class="bi bi-speedometer2"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="security-seals.html">
+                                <i class="bi bi-lock"></i> Security Seals
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="bi bi-clipboard-data"></i> Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="bi bi-graph-up"></i> Analytics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="bi bi-people"></i> Users
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content Area -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Security Seals</h1>
+                </div>
+
+                <!-- QR Code Generation Section -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Generate QR Code</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="qrForm" onsubmit="generateQR(event)">
+                                    <div class="mb-3">
+                                        <label for="sealId" class="form-label">Seal ID</label>
+                                        <input type="text" class="form-control" id="sealId" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="location" class="form-label">Location</label>
+                                        <input type="text" class="form-control" id="location" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="sealType" class="form-label">Seal Type</label>
+                                        <select class="form-select" id="sealType" required>
+                                            <option value="">Select Seal Type</option>
+                                            <option value="electronic">Electronic Seal</option>
+                                            <option value="mechanical">Mechanical Seal</option>
+                                            <option value="rfid">RFID Seal</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Generate QR Code</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Generated QR Code</h5>
+                            </div>
+                            <div class="card-body text-center">
+                                <div id="qrcode"></div>
+                                <div id="qrInfo" class="mt-3" style="display: none;">
+                                    <button class="btn btn-success" onclick="downloadQR()">
+                                        <i class="bi bi-download"></i> Download QR Code
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function generateQR(event) {
+            event.preventDefault();
+            
+            const sealId = document.getElementById('sealId').value;
+            const location = document.getElementById('location').value;
+            const sealType = document.getElementById('sealType').value;
+            const timestamp = new Date().toISOString();
+            
+            // Create the URL for scan results
+            const baseUrl = window.location.origin;
+            const scanUrl = `${baseUrl}/scan-result.html?sealId=${encodeURIComponent(sealId)}&location=${encodeURIComponent(location)}&sealType=${encodeURIComponent(sealType)}&timestamp=${encodeURIComponent(timestamp)}`;
+
+            // Create QR code data
+            const qrData = scanUrl;
+
+            // Generate QR code
+            const qr = qrcode(0, 'M');
+            qr.addData(qrData);
+            qr.make();
+
+            // Display QR code
+            const qrCodeDiv = document.getElementById('qrcode');
+            qrCodeDiv.innerHTML = qr.createImgTag(5, 10);
+            
+            // Show download button
+            document.getElementById('qrInfo').style.display = 'block';
+
+            // Add scan instructions
+            const instructionsDiv = document.createElement('div');
+            instructionsDiv.className = 'mt-3 text-muted';
+            instructionsDiv.innerHTML = `
+                <small>
+                    <i class="bi bi-info-circle"></i>
+                    Scan this QR code to view boggie details
+                </small>
+            `;
+            qrCodeDiv.appendChild(instructionsDiv);
+        }
+
+        function downloadQR() {
+            const qrImage = document.querySelector('#qrcode img');
+            const link = document.createElement('a');
+            link.download = 'seal-qr-code.png';
+            link.href = qrImage.src;
+            link.click();
+        }
+    </script>
+</body>
+</html> 
